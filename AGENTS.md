@@ -45,7 +45,7 @@ Remote:
 - When the user supplies article text, publish it **exactly** as given. Do not change wording, grammar, spelling, punctuation, phrasing, em dashes, or typos unless explicitly asked. Only change markup/layout around it.
 - The user often asks for exact text replacements. Preserve their supplied punctuation and spelling even if it looks like a typo (for example `recieving`, double punctuation, or curly vs straight quotes).
 - Do not silently “fix” content. If a change seems necessary, make only the requested change.
-- Keep contact addresses consistent: `theregulatedpulse@gmail.com` for general/privacy; `Theregulatedpulsepodcast@gmail.com` for podcast inquiries.
+- Keep contact addresses consistent: `hello@theregulatedpulse.com` for general/privacy; `Theregulatedpulsepodcast@gmail.com` for podcast inquiries.
 
 ## 3. Current design direction — do not undo
 
@@ -366,7 +366,7 @@ Notes:
 - Do not use raw light-theme colors without accounting for the light-mode invert filter.
 - Do not use green or deep teal as the dark-mode accent. Dark mode uses saturated blue `#75c1fa`; light mode uses deeper blue `#1d4ed8` final.
 - Do not reintroduce large filled button boxes or pill-shaped primary navigation. Prefer inline text links, underlines, and compact action buttons.
-- Keep the live contact address as `theregulatedpulse@gmail.com` for general and privacy inquiries.
+- Keep the live contact address as `hello@theregulatedpulse.com` for general and privacy inquiries.
 - Do not change article wording, punctuation, or typos without explicit permission.
 - Do not create post folders.
 - Do not claim Apple sign-in works until Firebase + Apple provider configuration is complete.
@@ -391,7 +391,7 @@ Notes:
 - Hero actions, search, and newsletter use text/underline treatments instead of large filled boxes.
 - Editor, On the Shelf, Recommended for You, and transcript box are removed/hidden.
 - No gradients remain in the intended UI; verify after any new styles.
-- General and privacy contact email is `theregulatedpulse@gmail.com`.
+- General and privacy contact email is `hello@theregulatedpulse.com`.
 - Privacy policy and Terms are condensed.
 - Cookie banner has 3 options and defers MailerLite.
 - A Giant Leap and Beyond Compliance have 75% volume boost.
