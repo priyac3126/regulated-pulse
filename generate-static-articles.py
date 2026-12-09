@@ -148,7 +148,7 @@ for pid,title,subtitle,cat,date in posts:
   <article class="static-article">
     <div class="static-kicker">{html.escape(cat)}</div>
     {inner}
-    <aside class="article-editorial-note" aria-label="Editorial note"><strong>Editorial Note:</strong> Articles are written by Priya Chaudhari. AI may occasionally be used for brainstorming and source discovery, with all cited primary, peer-reviewed, and journalistic sources verified independently, prioritizing data from the past ten years when applicable. For corrections, email <a href="mailto:hello@theregulatedpulse.com">hello@theregulatedpulse.com</a>; substantive updates will be noted here.</aside>
+    <aside class="article-editorial-note" aria-label="Editorial note"><strong>Editorial Note:</strong> Articles are written by Priya Chaudhari. AI may be used for brainstorming, source discovery, and reviewing spelling, punctuation, grammar, and re-wording, with all cited sources verified independently, prioritizing data from the past ten years when applicable. For corrections, email <a href="mailto:hello@theregulatedpulse.com">hello@theregulatedpulse.com</a>; substantive updates will be noted here.</aside>
   </article>
   <nav class="static-article-nav" aria-label="Article navigation">{article_nav}</nav>
 </main>
