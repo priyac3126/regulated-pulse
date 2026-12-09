@@ -3638,6 +3638,28 @@
         @media (max-width: 800px) { #recent-articles-list .card-premium:first-child { padding-right: 1.5rem !important; } .featured-cover { display: none; } }
 
         .article-byline { margin: 0.25rem 0 1.5rem; color: #9fadc1; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.01em; }
+        .article-editorial-note {
+            margin: 2.25rem 0 0;
+            padding-top: 1.25rem;
+            border-top: 1px solid #1f2937;
+            color: #9fadc1;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 0.85rem !important;
+            line-height: 1.65 !important;
+        }
+        .article-editorial-note strong { color: #f1f5f9; font-weight: 600; }
+        .article-editorial-note a { color: #75c1fa; text-decoration: underline; text-underline-offset: 2px; }
+        .podcast-editorial-note {
+            margin: 0.85rem 0 0;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.18);
+            color: #9fadc1;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.8rem;
+            line-height: 1.6;
+        }
+        .podcast-editorial-note strong { color: #e2e8f0; font-weight: 600; }
+        .podcast-editorial-note a { color: #75c1fa; text-decoration: underline; text-underline-offset: 2px; }
         .back-to-top { color: #75c1fa; text-decoration: none; }
         .back-to-top:hover { text-decoration: underline; }
 
@@ -8713,6 +8735,13 @@
                         triggerViewFade(epEl);
                         if (window.recordPulseView) window.recordPulseView('episode', epId);
                         window.scrollTo({ top: 0, behavior: 'instant' });
+                        const ktRegion = epEl.querySelector('[aria-label$="key takeaways"]');
+                        if (ktRegion && !ktRegion.querySelector('.podcast-editorial-note')) {
+                            const ktNote = document.createElement('p');
+                            ktNote.className = 'podcast-editorial-note';
+                            ktNote.innerHTML = '<strong>Editorial Note:</strong> The Key Takeaways above were drafted with AI assistance from the episode recording/transcript and reviewed for accuracy. For corrections or clarifications, please email <a href="mailto:Theregulatedpulsepodcast@gmail.com">Theregulatedpulsepodcast@gmail.com</a>.';
+                            ktRegion.appendChild(ktNote);
+                        }
                         let heading = epEl.querySelector('h3');
                         if (heading) {
                             heading.setAttribute('tabindex', '-1');
@@ -8742,6 +8771,14 @@
                             byline.className = 'article-byline';
                             byline.textContent = 'By Priya Chaudhari';
                             metaP.after(byline);
+                        }
+                        const postContent = el.querySelector('.blog-post-content');
+                        if (postContent && !postContent.querySelector('.article-editorial-note')) {
+                            const edNote = document.createElement('aside');
+                            edNote.className = 'article-editorial-note';
+                            edNote.setAttribute('aria-label', 'Editorial note');
+                            edNote.innerHTML = '<strong>Editorial Note:</strong> Articles are written by Priya Chaudhari. AI may occasionally be used for brainstorming and source discovery, with all cited primary, peer-reviewed, and journalistic sources verified independently, prioritizing data from the past ten years when applicable. For corrections, email <a href="mailto:hello@theregulatedpulse.com">hello@theregulatedpulse.com</a>; substantive updates will be noted here.';
+                            postContent.appendChild(edNote);
                         }
                         const h2 = el.querySelector('h2');
                         if (h2) {

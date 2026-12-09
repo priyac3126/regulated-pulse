@@ -57,6 +57,9 @@ img{max-width:100%;height:auto}
 .static-article .works-cited li{margin-bottom:.6rem}
 .static-article .table-note{font-size:.8rem;color:var(--muted)}
 .static-article .img-a11y-desc{font-size:.7rem;color:var(--muted)}
+.static-article .article-editorial-note{margin:2.25rem 0 0;padding-top:1.25rem;border-top:1px solid var(--border);color:var(--muted);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:.85rem;line-height:1.65}
+.static-article .article-editorial-note strong{color:var(--text);font-weight:600}
+.static-article .article-editorial-note a{color:var(--accent)}
 .static-footer{max-width:50rem;margin:0 auto;padding:0 2rem 3rem;color:#7f8fa6;font-size:.78rem;border-top:1px solid var(--border);padding-top:1.5rem}
 .static-footer a{color:var(--accent)}
 
@@ -145,6 +148,7 @@ for pid,title,subtitle,cat,date in posts:
   <article class="static-article">
     <div class="static-kicker">{html.escape(cat)}</div>
     {inner}
+    <aside class="article-editorial-note" aria-label="Editorial note"><strong>Editorial Note:</strong> Articles are written by Priya Chaudhari. AI may occasionally be used for brainstorming and source discovery, with all cited primary, peer-reviewed, and journalistic sources verified independently, prioritizing data from the past ten years when applicable. For corrections, email <a href="mailto:hello@theregulatedpulse.com">hello@theregulatedpulse.com</a>; substantive updates will be noted here.</aside>
   </article>
   <nav class="static-article-nav" aria-label="Article navigation">{article_nav}</nav>
 </main>
