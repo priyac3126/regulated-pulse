@@ -459,6 +459,8 @@
         html:has(body.light-mode) { filter: invert(1) hue-rotate(180deg); background: #e9edf2 !important; }
         body.light-mode .section-heading { font-weight: 600 !important; letter-spacing: 0 !important; }
         body.light-mode img, body.light-mode video, body.light-mode iframe { filter: invert(1) hue-rotate(180deg); }
+        #section-about img[src*="priya-about-crop"] { filter: saturate(0.85); }
+        body.light-mode #section-about img[src*="priya-about-crop"] { filter: invert(1) hue-rotate(180deg) saturate(0.85); }
         /* Light mode blue rebrand: overrides use pre-image colors so the invert filter renders on-brand blues */
         body.light-mode {
             --pulse-cyan: #448bff;
