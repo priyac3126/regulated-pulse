@@ -13169,6 +13169,99 @@
             color: #0f172a !important;
             border-color: #cbd5e1 !important;
         }
+        .uw-section-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #9fadc1;
+            margin: 0.25rem 0 0.45rem;
+        }
+        .uw-profiles {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.45rem;
+            margin-bottom: 0.85rem;
+        }
+        .uw-profile-btn {
+            background: #141b26;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.6rem;
+            padding: 0.45rem 0.55rem;
+            color: #e2e8f0;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+        }
+        .uw-profile-btn:hover { border-color: rgba(117, 193, 250, 0.5); background: #1a2332; }
+        .uw-profile-btn.uw-active {
+            border-color: #75c1fa !important;
+            background: rgba(117, 193, 250, 0.14) !important;
+            color: #75c1fa !important;
+        }
+        body.light-mode .uw-profile-btn {
+            background: #060b12 !important;
+            border-color: rgba(68, 139, 255, 0.22) !important;
+            color: #bedaff !important;
+        }
+        body.light-mode .uw-profile-btn.uw-active {
+            border-color: #5293ff !important;
+            background: rgba(68, 139, 255, 0.22) !important;
+            color: #79aefb !important;
+        }
+        .uw-landmarks {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.4rem;
+            margin: 0.85rem 0 0.75rem;
+        }
+        .uw-landmark-btn {
+            background: #141b26;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.55rem;
+            padding: 0.4rem 0.25rem;
+            color: #cbd5e1;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: border-color 0.16s ease, color 0.16s ease;
+        }
+        .uw-landmark-btn:hover { border-color: rgba(117, 193, 250, 0.55); color: #75c1fa; }
+        body.light-mode .uw-landmark-btn {
+            background: #060b12 !important;
+            border-color: rgba(68, 139, 255, 0.22) !important;
+            color: #bedaff !important;
+        }
+        #uw-warm-tint-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 99990;
+            background: rgba(255, 196, 110, 0.08);
+        }
+        body.uw-warm-tint #uw-warm-tint-overlay { display: block; }
+        body.light-mode.uw-warm-tint #uw-warm-tint-overlay {
+            background: rgba(18, 72, 165, 0.09);
+        }
+        body.uw-focus-rings *:focus-visible {
+            outline: 3px solid #75c1fa !important;
+            outline-offset: 3px !important;
+        }
+        body.light-mode.uw-focus-rings *:focus-visible {
+            outline: 3px solid #81b2ff !important;
+            outline-offset: 3px !important;
+        }
+        body.uw-dim-citations .uw-inline-cite {
+            opacity: 0.42;
+            transition: opacity 0.15s ease;
+        }
+        body.uw-dim-citations .uw-inline-cite:hover {
+            opacity: 1;
+        }
 
         /* --- Accessibility Feature Effect Classes --- */
         /* 1. Contrast + */
@@ -13444,6 +13537,7 @@
         </svg>
     </button>
 
+    <div id="uw-warm-tint-overlay" aria-hidden="true"></div>
     <aside id="uw-a11y-panel" role="dialog" aria-modal="false" aria-label="Accessibility Menu">
         <div class="uw-header">
             <span class="flex items-center gap-2">
@@ -13458,6 +13552,14 @@
                 <button type="button" role="switch" aria-checked="false" aria-label="Toggle Oversized Accessibility Widget" class="uw-switch" id="uw-oversize-switch">
                     <span class="uw-switch-knob" id="uw-oversize-knob">&times;</span>
                 </button>
+            </div>
+
+            <div class="uw-section-label">Accessibility Profiles</div>
+            <div class="uw-profiles" role="group" aria-label="Accessibility Profiles">
+                <button type="button" class="uw-profile-btn" data-uw-profile="adhd" aria-pressed="false">ADHD / Focus</button>
+                <button type="button" class="uw-profile-btn" data-uw-profile="dyslexia" aria-pressed="false">Dyslexia</button>
+                <button type="button" class="uw-profile-btn" data-uw-profile="lowVision" aria-pressed="false">Low Vision</button>
+                <button type="button" class="uw-profile-btn" data-uw-profile="motionSafe" aria-pressed="false">Motion-Safe</button>
             </div>
 
             <div class="uw-grid">
@@ -13531,6 +13633,35 @@
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
                     <span class="uw-label">Focus Mode</span>
                 </button>
+
+                <button type="button" class="uw-tile" data-uw-key="warmTint" data-uw-max="1" aria-pressed="false">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    <span class="uw-label">Warm Tint</span>
+                </button>
+
+                <button type="button" class="uw-tile" data-uw-key="focusRings" data-uw-max="1" aria-pressed="false">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><rect x="7" y="9" width="10" height="6" rx="1"/></svg>
+                    <span class="uw-label">Focus Rings</span>
+                </button>
+
+                <button type="button" class="uw-tile" data-uw-key="dimCitations" data-uw-max="1" aria-pressed="false">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4c-2 2-3 5-3 8s1 6 3 8"/><path d="M17 4c2 2 3 5 3 8s-1 6-3 8"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
+                    <span class="uw-label">Dim Citations</span>
+                </button>
+
+                <button type="button" class="uw-tile" data-uw-key="audioSpeed" data-uw-max="3" aria-pressed="false">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    <span class="uw-label" id="uw-audio-speed-label">Audio Speed</span>
+                    <div class="uw-steps"><span class="uw-step-dot"></span><span class="uw-step-dot"></span><span class="uw-step-dot"></span></div>
+                </button>
+            </div>
+
+            <div class="uw-section-label">Quick Jump</div>
+            <div class="uw-landmarks" role="group" aria-label="Quick page landmarks">
+                <button type="button" class="uw-landmark-btn" data-uw-jump="main">Main</button>
+                <button type="button" class="uw-landmark-btn" data-uw-jump="nav">Nav</button>
+                <button type="button" class="uw-landmark-btn" data-uw-jump="search">Search</button>
+                <button type="button" class="uw-landmark-btn" data-uw-jump="comments">Comments</button>
             </div>
 
             <button type="button" class="uw-reset-btn" id="uw-reset-btn">
@@ -13558,8 +13689,52 @@
                 tooltips: 0,
                 lineHeight: 0,
                 textAlign: 0,
-                focusReading: 0
+                focusReading: 0,
+                warmTint: 0,
+                focusRings: 0,
+                dimCitations: 0,
+                audioSpeed: 0
             };
+            const A11Y_PROFILES = {
+                adhd: { focusReading: 1, pauseAnim: 1, cursor: 2 },
+                dyslexia: { dyslexia: 1, spacing: 2, lineHeight: 2 },
+                lowVision: { textSize: 2, contrast: 2, links: 1, focusRings: 1, cursor: 1 },
+                motionSafe: { pauseAnim: 1 }
+            };
+            const A11Y_AUDIO_RATES = [1.0, 0.75, 1.25, 1.5];
+            function wrapInlineCitations() {
+                document.querySelectorAll('.blog-post-content p, .blog-post-content li').forEach(el => {
+                    if (el.closest('.works-cited') || el.dataset.uwCiteWrapped) return;
+                    el.dataset.uwCiteWrapped = '1';
+                    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+                    const nodes = [];
+                    let n;
+                    while ((n = walker.nextNode())) {
+                        if (n.parentElement && n.parentElement.closest('.uw-inline-cite, a, code, script, style')) continue;
+                        if (/\([^()]{1,65}\)/.test(n.nodeValue)) nodes.push(n);
+                    }
+                    nodes.forEach(textNode => {
+                        const text = textNode.nodeValue;
+                        const re = /(\([^()]{1,65}\))/g;
+                        let last = 0, match, frag = null;
+                        while ((match = re.exec(text)) !== null) {
+                            const inner = match[1];
+                            if (!/\d|et al\.|“|”|"/.test(inner)) continue;
+                            if (!frag) frag = document.createDocumentFragment();
+                            if (match.index > last) frag.appendChild(document.createTextNode(text.slice(last, match.index)));
+                            const span = document.createElement('span');
+                            span.className = 'uw-inline-cite';
+                            span.textContent = inner;
+                            frag.appendChild(span);
+                            last = re.lastIndex;
+                        }
+                        if (frag) {
+                            if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+                            textNode.parentNode.replaceChild(frag, textNode);
+                        }
+                    });
+                });
+            }
             let state = Object.assign({}, defaultState);
             try {
                 const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
@@ -13674,6 +13849,34 @@
                 const rdrFocusBtn = document.getElementById('reader-focus-toggle');
                 if (rdrFocusBtn) rdrFocusBtn.setAttribute('aria-pressed', state.focusReading > 0 ? 'true' : 'false');
 
+                // 13. Warm Tint
+                b.classList.toggle('uw-warm-tint', state.warmTint > 0);
+
+                // 14. Stronger Focus Rings
+                b.classList.toggle('uw-focus-rings', state.focusRings > 0);
+
+                // 15. Dim Inline Citations
+                if (state.dimCitations > 0) wrapInlineCitations();
+                b.classList.toggle('uw-dim-citations', state.dimCitations > 0);
+
+                // 16. Default Audio Speed
+                const speedIdx = Math.min(Math.max(0, state.audioSpeed || 0), A11Y_AUDIO_RATES.length - 1);
+                const speedRate = A11Y_AUDIO_RATES[speedIdx];
+                const speedLabel = document.getElementById('uw-audio-speed-label');
+                if (speedLabel) speedLabel.textContent = speedIdx === 0 ? 'Audio Speed' : `Audio ${speedRate}×`;
+                if (window.__applySavedAudioSpeed) window.__applySavedAudioSpeed(speedRate);
+
+                // Update profile buttons
+                if (panel) {
+                    panel.querySelectorAll('.uw-profile-btn').forEach(btn => {
+                        const pname = btn.getAttribute('data-uw-profile');
+                        const preset = A11Y_PROFILES[pname];
+                        const isMatch = preset && Object.keys(preset).every(k => state[k] === preset[k]);
+                        btn.classList.toggle('uw-active', !!isMatch);
+                        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+                    });
+                }
+
                 // Update tile UI & step indicator dots
                 if (panel) {
                     panel.querySelectorAll('.uw-tile').forEach(tile => {
@@ -13766,11 +13969,60 @@
                 });
             }
             if (panel) {
+                panel.querySelectorAll('.uw-profile-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const pname = btn.getAttribute('data-uw-profile');
+                        const preset = A11Y_PROFILES[pname];
+                        if (!preset) return;
+                        const alreadyActive = Object.keys(preset).every(k => state[k] === preset[k]);
+                        const keepOversized = state.oversized;
+                        const keepAudio = state.audioSpeed;
+                        state = Object.assign({}, defaultState, { oversized: keepOversized, audioSpeed: keepAudio });
+                        if (!alreadyActive) Object.assign(state, preset);
+                        applyState();
+                        saveState();
+                    });
+                });
+                panel.querySelectorAll('.uw-landmark-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const target = btn.getAttribute('data-uw-jump');
+                        if (target === 'search') {
+                            panel.classList.remove('uw-open');
+                            if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'false');
+                            if (window.openPulsePalette) window.openPulsePalette();
+                        } else if (target === 'nav') {
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                            const navEl = document.querySelector('.dashboard-sidebar a[aria-selected="true"], #tab-blog');
+                            if (navEl) navEl.focus();
+                        } else if (target === 'main') {
+                            const mainTarget = document.querySelector('#blog-post-view:not(.hidden) article:not(.hidden), #podcast-episode-view:not(.hidden) article:not(.hidden), #section-blog:not(.hidden), #section-podcast:not(.hidden), #section-major:not(.hidden), #section-faq:not(.hidden), #section-about:not(.hidden)');
+                            if (mainTarget) {
+                                mainTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                const h = mainTarget.querySelector('h1, h2, h3');
+                                if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+                            }
+                        } else if (target === 'comments') {
+                            const commentForm = Array.from(document.querySelectorAll('form[onsubmit*="submitComment"]')).find(f => f.offsetParent !== null);
+                            const dest = commentForm || document.querySelector('footer');
+                            if (dest) {
+                                dest.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                const inp = dest.querySelector('input, a, button');
+                                if (inp) inp.focus({ preventScroll: true });
+                            }
+                        }
+                    });
+                });
                 panel.querySelectorAll('.uw-tile').forEach(tile => {
                     tile.addEventListener('click', () => {
                         const key = tile.getAttribute('data-uw-key');
                         const max = parseInt(tile.getAttribute('data-uw-max') || '1', 10);
                         state[key] = ((state[key] || 0) + 1) > max ? 0 : (state[key] || 0) + 1;
+                        if (key === 'audioSpeed') {
+                            try {
+                                const rate = A11Y_AUDIO_RATES[state.audioSpeed] || 1.0;
+                                localStorage.setItem('audioPlaybackSpeed', String(rate));
+                            } catch (e) {}
+                        }
                         applyState();
                         saveState();
                     });
