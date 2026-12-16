@@ -13247,13 +13247,17 @@
         body.light-mode.uw-warm-tint #uw-warm-tint-overlay {
             background: rgba(18, 72, 165, 0.09);
         }
-        body.uw-focus-rings *:focus-visible {
+        body#top.uw-focus-rings *:focus,
+        body#top.uw-focus-rings *:focus-visible {
             outline: 3px solid #75c1fa !important;
             outline-offset: 3px !important;
+            box-shadow: 0 0 0 4px rgba(117, 193, 250, 0.35) !important;
         }
-        body.light-mode.uw-focus-rings *:focus-visible {
+        body#top.light-mode.uw-focus-rings *:focus,
+        body#top.light-mode.uw-focus-rings *:focus-visible {
             outline: 3px solid #81b2ff !important;
             outline-offset: 3px !important;
+            box-shadow: 0 0 0 4px rgba(129, 178, 255, 0.35) !important;
         }
         body.uw-dim-citations .uw-inline-cite {
             opacity: 0.42;
