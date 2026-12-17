@@ -8773,8 +8773,8 @@
                         if (postContent && !postContent.querySelector('.article-editorial-note')) {
                             const edNote = document.createElement('aside');
                             edNote.className = 'article-editorial-note';
-                            edNote.setAttribute('aria-label', 'Editorial note');
-                            edNote.innerHTML = '<strong>Editorial Note:</strong> Articles are written by Priya Chaudhari. AI may be used for brainstorming, source discovery, creating article sections, generating Listen to Article audio on most posts, and reviewing spelling, punctuation, grammar, and re-wording, with all cited sources verified independently, prioritizing data from the past ten years when applicable. For corrections, email <a href="mailto:hello@theregulatedpulse.com">hello@theregulatedpulse.com</a>; substantive updates will be noted here.';
+                            edNote.setAttribute('aria-label', 'Corrections and updates');
+                            edNote.innerHTML = 'For corrections or updates, email <a href="mailto:hello@theregulatedpulse.com">hello@theregulatedpulse.com</a>.';
                             postContent.appendChild(edNote);
                         }
                         const h2 = el.querySelector('h2');
