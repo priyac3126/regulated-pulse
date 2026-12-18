@@ -3680,6 +3680,16 @@
         }
         .podcast-editorial-note strong { color: #e2e8f0; font-weight: 600; }
         .podcast-editorial-note a { color: #75c1fa; text-decoration: underline; text-underline-offset: 2px; }
+        .article-toc-editorial-note {
+            margin: 0.75rem 0 0;
+            padding-top: 0.65rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.18);
+            color: #9fadc1;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.75rem;
+            line-height: 1.5;
+        }
+        .article-toc-editorial-note strong { color: #e2e8f0; font-weight: 600; }
         .back-to-top { color: #75c1fa; text-decoration: none; }
         .back-to-top:hover { text-decoration: underline; }
 
@@ -11003,7 +11013,7 @@
                         const itemsHtml = tocEntries.map(item =>
                             `<li><a href="#${item.id}" onclick="event.preventDefault(); document.getElementById('${item.id}')?.scrollIntoView({behavior:'smooth'});" class="text-xs text-cyan-400 hover:underline">${item.label}</a></li>`
                         ).join('');
-                        toc.innerHTML = `<summary class="text-xs font-bold uppercase tracking-wider text-slate-300 cursor-pointer select-none">In This Article (${tocEntries.length} sections)</summary><ul class="mt-3 space-y-2 pl-4 list-disc marker:text-cyan-400">${itemsHtml}</ul>`;
+                        toc.innerHTML = `<summary class="text-xs font-bold uppercase tracking-wider text-slate-300 cursor-pointer select-none">In This Article (${tocEntries.length} sections)</summary><ul class="mt-3 space-y-2 pl-4 list-disc marker:text-cyan-400">${itemsHtml}</ul><p class="article-toc-editorial-note"><strong>Editorial Note:</strong> The section headings in this "In This Article" outline were drafted with AI assistance.</p>`;
                         contentEl.parentNode.insertBefore(toc, contentEl);
                     }
                 }
